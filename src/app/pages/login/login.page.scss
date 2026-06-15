@@ -1,0 +1,125 @@
+.login-content {
+  --background: #0d1117;
+}
+
+.login-wrapper {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 24px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  .logo-icon {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 12px rgba(201, 169, 110, 0.5));
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #c9a96e;
+    margin: 0 0 6px;
+  }
+
+  p {
+    color: rgba(255,255,255,0.5);
+    font-size: 15px;
+    margin: 0;
+  }
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.input-item {
+  --background: #161b22;
+  --border-radius: 12px;
+  --border-color: #30363d;
+  --border-width: 1px;
+  --border-style: solid;
+  --color: #e6edf3;
+  --highlight-color-focused: #c9a96e;
+  --padding-start: 16px;
+  --inner-padding-end: 8px;
+  border-radius: 12px;
+  margin-bottom: 4px;
+
+  ion-label { color: rgba(255,255,255,0.5) !important; font-size: 14px; }
+  ion-icon[slot="start"] { color: #c9a96e; margin-right: 8px; }
+
+  &.invalid {
+    --border-color: #f85149;
+  }
+}
+
+.error-msg {
+  color: #f85149;
+  font-size: 12px;
+  padding: 2px 16px 0;
+  display: block;
+}
+
+.btn-entrar {
+  --background: linear-gradient(135deg, #c9a96e, #8b6914);
+  --background-hover: linear-gradient(135deg, #d4b97e, #9b7924);
+  --border-radius: 12px;
+  --color: #0d1117;
+  font-weight: 700;
+  font-size: 16px;
+  height: 52px;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+}
+
+.login-links {
+  margin-top: 24px;
+  text-align: center;
+
+  ion-button[fill="clear"] {
+    --color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    text-decoration: underline;
+    --padding-top: 0;
+    --padding-bottom: 0;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  color: rgba(255,255,255,0.2);
+  font-size: 13px;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+}
+
+.btn-cadastro {
+  --border-color: #c9a96e;
+  --color: #c9a96e;
+  --border-radius: 12px;
+  height: 52px;
+  font-weight: 600;
+}

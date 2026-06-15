@@ -1,0 +1,143 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="page-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" aria-label="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title aria-label="Minhas Partidas">Partidas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirFormNovo()" aria-label="Registrar nova partida">
+        <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="partidas-content" role="main">
+
+  <!-- Stats -->
+  <div class="mini-stats" role="region" aria-label="Resumo das partidas">
+    <div class="mini-stat" aria-label="{{ stats.total }} partidas total">
+      <span class="ms-num">{{ stats.total }}</span><span class="ms-label">Total</span>
+    </div>
+    <div class="mini-stat vitoria" aria-label="{{ stats.vitorias }} vitórias">
+      <span class="ms-num">{{ stats.vitorias }}</span><span class="ms-label">Vitórias</span>
+    </div>
+    <div class="mini-stat derrota" aria-label="{{ stats.derrotas }} derrotas">
+      <span class="ms-num">{{ stats.derrotas }}</span><span class="ms-label">Derrotas</span>
+    </div>
+    <div class="mini-stat empate" aria-label="{{ stats.empates }} empates">
+      <span class="ms-num">{{ stats.empates }}</span><span class="ms-label">Empates</span>
+    </div>
+  </div>
+
+  <!-- Filtro -->
+  <div class="filtro-row" role="group" aria-label="Filtrar partidas por resultado">
+    <button class="filtro-btn" [class.ativo]="filtroResultado==='todos'" (click)="filtroResultado='todos'" aria-pressed="{{ filtroResultado==='todos' }}">Todos</button>
+    <button class="filtro-btn" [class.ativo]="filtroResultado==='vitoria'" (click)="filtroResultado='vitoria'" aria-pressed="{{ filtroResultado==='vitoria' }}">Vitórias</button>
+    <button class="filtro-btn" [class.ativo]="filtroResultado==='derrota'" (click)="filtroResultado='derrota'" aria-pressed="{{ filtroResultado==='derrota' }}">Derrotas</button>
+    <button class="filtro-btn" [class.ativo]="filtroResultado==='empate'" (click)="filtroResultado='empate'" aria-pressed="{{ filtroResultado==='empate' }}">Empates</button>
+  </div>
+
+  <!-- Lista -->
+  <div class="partidas-lista" role="list" aria-label="Lista de partidas">
+    <div *ngFor="let p of partidasFiltradas" class="partida-card" role="listitem">
+      <div class="partida-resultado" [attr.aria-label]="getResultadoLabel(p.resultado)">
+        <ion-icon [name]="getResultadoIcon(p.resultado)" [color]="getResultadoCor(p.resultado)" aria-hidden="true"></ion-icon>
+        <span class="resultado-label" [class]="p.resultado">{{ getResultadoLabel(p.resultado) }}</span>
+      </div>
+      <div class="partida-info">
+        <h3>vs {{ p.adversario }}</h3>
+        <div class="partida-meta">
+          <span aria-label="Data: {{ formatarData(p.data) }}">📅 {{ formatarData(p.data) }}</span>
+          <span *ngIf="p.abertura" aria-label="Abertura: {{ p.abertura }}">♟ {{ p.abertura }}</span>
+        </div>
+        <p *ngIf="p.observacoes" class="obs" aria-label="Observações: {{ p.observacoes }}">{{ p.observacoes }}</p>
+      </div>
+      <div class="partida-actions">
+        <ion-button fill="clear" size="small" (click)="abrirFormEditar(p)" [attr.aria-label]="'Editar partida contra ' + p.adversario">
+          <ion-icon name="pencil-outline" aria-hidden="true"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" size="small" color="danger" (click)="excluir(p)" [attr.aria-label]="'Excluir partida contra ' + p.adversario">
+          <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <div *ngIf="partidasFiltradas.length === 0" class="empty-state" role="status" aria-live="polite">
+      <span aria-hidden="true">⚔</span>
+      <p>Nenhuma partida registrada.</p>
+      <ion-button fill="outline" size="small" (click)="abrirFormNovo()" aria-label="Registrar primeira partida">Registrar Partida</ion-button>
+    </div>
+  </div>
+
+</ion-content>
+
+<!-- Modal Formulário -->
+<ion-modal [isOpen]="mostrarForm" (didDismiss)="fecharForm()" role="dialog" aria-label="Formulário de partida">
+  <ng-template>
+    <ion-header class="ion-no-border">
+      <ion-toolbar class="modal-toolbar">
+        <ion-title>{{ editando ? 'Editar Partida' : 'Nova Partida' }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="fecharForm()" aria-label="Fechar formulário">
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="modal-content">
+      <form [formGroup]="form" (ngSubmit)="salvar()" novalidate class="form-wrapper">
+
+        <div class="form-group">
+          <ion-item class="input-item" [class.invalid]="form.get('adversario')!.invalid && form.get('adversario')!.touched">
+            <ion-label position="floating">Adversário *</ion-label>
+            <ion-input type="text" formControlName="adversario" aria-required="true" aria-describedby="adv-error"></ion-input>
+            <ion-icon name="person-outline" slot="start" aria-hidden="true"></ion-icon>
+          </ion-item>
+          <div id="adv-error" class="error-msg" role="alert" *ngIf="form.get('adversario')!.invalid && form.get('adversario')!.touched">Nome obrigatório</div>
+        </div>
+
+        <div class="form-group">
+          <ion-item class="input-item">
+            <ion-label position="floating">Resultado *</ion-label>
+            <ion-select formControlName="resultado" aria-required="true" aria-label="Selecionar resultado da partida">
+              <ion-select-option value="vitoria">🏆 Vitória</ion-select-option>
+              <ion-select-option value="derrota">❌ Derrota</ion-select-option>
+              <ion-select-option value="empate">🤝 Empate</ion-select-option>
+            </ion-select>
+            <ion-icon name="trophy-outline" slot="start" aria-hidden="true"></ion-icon>
+          </ion-item>
+        </div>
+
+        <div class="form-group">
+          <ion-item class="input-item">
+            <ion-label position="floating">Data *</ion-label>
+            <ion-input type="date" formControlName="data" aria-required="true" aria-label="Data da partida"></ion-input>
+            <ion-icon name="calendar-outline" slot="start" aria-hidden="true"></ion-icon>
+          </ion-item>
+        </div>
+
+        <div class="form-group">
+          <ion-item class="input-item">
+            <ion-label position="floating">Abertura utilizada</ion-label>
+            <ion-input type="text" formControlName="abertura" aria-label="Abertura utilizada na partida" placeholder="Ex: Italiana, Siciliana..."></ion-input>
+            <ion-icon name="book-outline" slot="start" aria-hidden="true"></ion-icon>
+          </ion-item>
+        </div>
+
+        <div class="form-group">
+          <ion-item class="input-item">
+            <ion-label position="floating">Observações</ion-label>
+            <ion-textarea formControlName="observacoes" rows="3" aria-label="Observações sobre a partida"></ion-textarea>
+            <ion-icon name="chatbubble-outline" slot="start" aria-hidden="true"></ion-icon>
+          </ion-item>
+        </div>
+
+        <ion-button expand="block" type="submit" class="btn-salvar" [attr.aria-label]="editando ? 'Salvar alterações da partida' : 'Registrar nova partida'">
+          <ion-icon [name]="editando ? 'save-outline' : 'add-outline'" slot="start" aria-hidden="true"></ion-icon>
+          {{ editando ? 'Salvar Alterações' : 'Registrar Partida' }}
+        </ion-button>
+      </form>
+    </ion-content>
+  </ng-template>
+</ion-modal>

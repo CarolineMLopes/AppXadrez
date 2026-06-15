@@ -1,0 +1,121 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="page-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" aria-label="Voltar" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title aria-label="Treinos de Xadrez">Treinos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="novoTreino()" aria-label="Adicionar novo treino">
+        <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="treinos-content" role="main">
+
+  <!-- Busca -->
+  <ion-searchbar
+    [(ngModel)]="busca"
+    (ionInput)="filtrar()"
+    placeholder="Buscar treino..."
+    class="busca-bar"
+    aria-label="Buscar treino"
+    debounce="300">
+  </ion-searchbar>
+
+  <!-- Categorias -->
+  <div class="categorias-scroll" role="tablist" aria-label="Filtrar por categoria">
+    <button
+      *ngFor="let c of categorias"
+      class="categoria-chip"
+      [class.ativa]="categoriaAtiva === c"
+      (click)="categoriaAtiva = c; filtrar()"
+      role="tab"
+      [attr.aria-selected]="categoriaAtiva === c"
+      [attr.aria-label]="'Categoria ' + c">
+      {{ c }}
+    </button>
+  </div>
+
+  <!-- Lista -->
+  <div class="treinos-lista" role="list" aria-label="Lista de treinos">
+    <div
+      *ngFor="let t of treinosFiltrados"
+      class="treino-card"
+      role="listitem"
+      [class.concluido]="t.concluido">
+
+      <div class="treino-header">
+        <div class="treino-info" (click)="verDetalhes(t)" style="cursor:pointer">
+          <div class="treino-meta">
+            <span class="categoria-tag">{{ t.categoria }}</span>
+            <span class="dif-badge" [style.background]="getDificuldadeCor(t.dificuldade)">
+              {{ t.dificuldade }}
+            </span>
+          </div>
+          <h3>{{ t.titulo }}</h3>
+          <p>{{ t.descricao }}</p>
+        </div>
+        <div class="treino-actions">
+          <ion-button fill="clear" size="small" (click)="marcarConcluido(t)"
+            [attr.aria-label]="t.concluido ? 'Reabrir treino ' + t.titulo : 'Marcar treino ' + t.titulo + ' como concluído'">
+            <ion-icon [name]="t.concluido ? 'checkmark-circle' : 'checkmark-circle-outline'"
+              [color]="t.concluido ? 'success' : 'medium'" aria-hidden="true"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" size="small" (click)="editarTreino(t)" [attr.aria-label]="'Editar treino ' + t.titulo">
+            <ion-icon name="pencil-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" size="small" color="danger" (click)="excluirTreino(t)" [attr.aria-label]="'Excluir treino ' + t.titulo">
+            <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="treinosFiltrados.length === 0" class="empty-state" role="status" aria-live="polite">
+      <span aria-hidden="true">♟</span>
+      <p>Nenhum treino encontrado.</p>
+      <ion-button fill="outline" size="small" (click)="novoTreino()" aria-label="Adicionar novo treino">Adicionar Treino</ion-button>
+    </div>
+  </div>
+
+</ion-content>
+
+<!-- Modal de Detalhes -->
+<ion-modal [isOpen]="!!treinoDetalhado" (didDismiss)="fecharDetalhes()" role="dialog" [attr.aria-label]="treinoDetalhado?.titulo">
+  <ng-template>
+    <ion-header class="ion-no-border">
+      <ion-toolbar class="modal-toolbar">
+        <ion-title>{{ treinoDetalhado?.titulo }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="fecharDetalhes()" aria-label="Fechar detalhes">
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="modal-content" *ngIf="treinoDetalhado">
+      <div class="detalhe-wrapper">
+        <div class="detalhe-meta">
+          <span class="categoria-tag">{{ treinoDetalhado.categoria }}</span>
+          <span class="dif-badge" [style.background]="getDificuldadeCor(treinoDetalhado.dificuldade)">
+            {{ treinoDetalhado.dificuldade }}
+          </span>
+        </div>
+        <h2>{{ treinoDetalhado.titulo }}</h2>
+        <p class="detalhe-desc">{{ treinoDetalhado.descricao }}</p>
+        <div class="detalhe-conteudo" *ngIf="treinoDetalhado.conteudo">
+          <h3>Conteúdo</h3>
+          <p>{{ treinoDetalhado.conteudo }}</p>
+        </div>
+        <ion-button expand="block" class="btn-concluir"
+          (click)="marcarConcluido(treinoDetalhado); fecharDetalhes()"
+          [attr.aria-label]="treinoDetalhado.concluido ? 'Reabrir treino' : 'Marcar como concluído'">
+          <ion-icon [name]="treinoDetalhado.concluido ? 'refresh-outline' : 'checkmark-outline'" slot="start" aria-hidden="true"></ion-icon>
+          {{ treinoDetalhado.concluido ? 'Reabrir Treino' : 'Marcar como Concluído' }}
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

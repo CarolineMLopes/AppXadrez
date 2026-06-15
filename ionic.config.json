@@ -1,0 +1,7 @@
+{
+  "name": "AppXadrez",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,84 @@
+.perfil-content { --background: #0d1117; }
+.page-toolbar { --background: #0d1117; --border-color: transparent; ion-title { color: #e6edf3; font-weight: 700; } ion-back-button, ion-button { --color: #c9a96e; } }
+
+.avatar-section {
+  text-align: center; padding: 24px 16px 20px;
+  .avatar-grande {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: linear-gradient(135deg, #c9a96e, #8b6914);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 800; color: #0d1117; margin: 0 auto 14px;
+  }
+  h2 { font-size: 22px; font-weight: 800; color: #e6edf3; margin: 0 0 4px; }
+  p { font-size: 14px; color: rgba(255,255,255,0.4); margin: 0 0 10px; }
+}
+
+.nivel-badge { --background: rgba(201,169,110,0.15); --color: #c9a96e; font-size: 12px; border-radius: 6px; padding: 4px 12px; }
+
+.perfil-stats {
+  display: flex; align-items: center; justify-content: center;
+  background: #161b22; margin: 0 16px 20px; border-radius: 16px;
+  padding: 16px; border: 1px solid #30363d; gap: 0;
+}
+.ps-item { flex: 1; text-align: center;
+  .ps-num { display: block; font-size: 24px; font-weight: 800; color: #e6edf3; }
+  .ps-label { display: block; font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  &.vitoria .ps-num { color: #2ECC71; }
+}
+.ps-divider { width: 1px; height: 40px; background: #30363d; }
+
+.abas {
+  display: flex; margin: 0 16px 16px; background: #161b22;
+  border-radius: 12px; padding: 4px; gap: 4px; border: 1px solid #30363d;
+}
+.aba {
+  flex: 1; padding: 10px; border-radius: 9px; border: none; cursor: pointer;
+  font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.4); background: transparent; transition: all 0.2s;
+  &.ativa { background: rgba(201,169,110,0.15); color: #c9a96e; }
+}
+
+.dados-view { padding: 0 16px 24px; }
+.dado-row {
+  display: flex; align-items: center; gap: 14px; padding: 16px;
+  background: #161b22; border-radius: 12px; margin-bottom: 10px; border: 1px solid #30363d;
+  ion-icon { font-size: 20px; color: #c9a96e; flex-shrink: 0; }
+  .dado-label { display: block; font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 2px; }
+  .dado-valor { display: block; font-size: 15px; font-weight: 600; color: #e6edf3; }
+}
+.btn-editar { --background: linear-gradient(135deg,#c9a96e,#8b6914); --border-radius: 12px; --color: #0d1117; font-weight: 700; height: 52px; margin-top: 8px; }
+
+.form-editar { padding: 0 16px 32px; display: flex; flex-direction: column; gap: 8px; }
+.form-group { margin-bottom: 4px; }
+.input-item {
+  --background: #161b22; --border-radius: 12px; --border-color: #30363d; --border-width: 1px; --border-style: solid;
+  --color: #e6edf3; --highlight-color-focused: #c9a96e; --padding-start: 16px; --inner-padding-end: 8px;
+  border-radius: 12px; margin-bottom: 4px;
+  ion-label { color: rgba(255,255,255,0.5) !important; font-size: 14px; }
+  ion-icon[slot="start"] { color: #c9a96e; margin-right: 8px; }
+  &.invalid { --border-color: #f85149; }
+}
+.error-msg { color: #f85149; font-size: 12px; padding: 2px 16px 0; }
+.btn-row { display: flex; gap: 10px; margin-top: 8px;
+  ion-button { flex: 1; --border-radius: 12px; height: 48px; }
+  ion-button[fill="outline"] { --color: rgba(255,255,255,0.5); --border-color: #30363d; }
+  .btn-salvar { --background: linear-gradient(135deg,#c9a96e,#8b6914); --color: #0d1117; font-weight: 700; }
+}
+
+.usuarios-lista { padding: 0 16px 32px; display: flex; flex-direction: column; gap: 10px; }
+.usuario-item {
+  display: flex; align-items: center; gap: 12px; background: #161b22;
+  border-radius: 12px; padding: 12px; border: 1px solid #30363d;
+}
+.u-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, #4A90D9, #2563eb);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800; color: white; flex-shrink: 0;
+}
+.u-info { flex: 1; min-width: 0;
+  .u-nome-row { display: flex; align-items: center; gap: 6px; }
+  .u-nome { font-size: 14px; font-weight: 700; color: #e6edf3; }
+  .u-admin-badge { --background: rgba(248,81,73,0.2); --color: #f85149; font-size: 10px; border-radius: 4px; padding: 2px 6px; flex-shrink: 0; }
+  .u-email { display: block; font-size: 12px; color: rgba(255,255,255,0.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .u-nivel { --background: rgba(201,169,110,0.15); --color: #c9a96e; font-size: 10px; margin-top: 4px; }
+}

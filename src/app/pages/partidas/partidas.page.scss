@@ -1,0 +1,70 @@
+.partidas-content { --background: #0d1117; }
+.page-toolbar { --background: #0d1117; --border-color: transparent; ion-title { color: #e6edf3; font-weight: 700; } ion-back-button, ion-button { --color: #c9a96e; } }
+
+.mini-stats {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 8px;
+  margin: 16px; padding: 16px; background: #161b22;
+  border-radius: 16px; border: 1px solid #30363d;
+}
+.mini-stat {
+  text-align: center;
+  .ms-num { display: block; font-size: 24px; font-weight: 800; color: #e6edf3; }
+  .ms-label { display: block; font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  &.vitoria .ms-num { color: #2ECC71; }
+  &.derrota .ms-num { color: #f85149; }
+  &.empate .ms-num { color: #c9a96e; }
+}
+
+.filtro-row {
+  display: flex; gap: 8px; padding: 0 16px 12px; overflow-x: auto;
+  &::-webkit-scrollbar { display: none; }
+}
+.filtro-btn {
+  background: #161b22; border: 1px solid #30363d; border-radius: 20px;
+  color: rgba(255,255,255,0.5); font-size: 13px; padding: 6px 16px;
+  white-space: nowrap; cursor: pointer; flex-shrink: 0; transition: all 0.2s;
+  &.ativo { background: rgba(201,169,110,0.15); border-color: #c9a96e; color: #c9a96e; font-weight: 600; }
+}
+
+.partidas-lista { padding: 4px 16px 32px; display: flex; flex-direction: column; gap: 10px; }
+
+.partida-card {
+  background: #161b22; border-radius: 14px; padding: 14px;
+  border: 1px solid #30363d; display: flex; align-items: flex-start; gap: 12px;
+}
+.partida-resultado {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0;
+  ion-icon { font-size: 24px; }
+  .resultado-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    &.vitoria { color: #2ECC71; }
+    &.derrota { color: #f85149; }
+    &.empate { color: #c9a96e; }
+  }
+}
+.partida-info { flex: 1; min-width: 0; h3 { font-size: 16px; font-weight: 700; color: #e6edf3; margin: 0 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+.partida-meta { display: flex; gap: 12px; font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 4px; flex-wrap: wrap; }
+.obs { font-size: 12px; color: rgba(255,255,255,0.5); margin: 4px 0 0; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.partida-actions { display: flex; flex-direction: column; ion-button { height: 32px; --padding-start: 4px; --padding-end: 4px; } }
+
+.empty-state { text-align: center; padding: 48px 16px; color: rgba(255,255,255,0.3);
+  span { font-size: 48px; display: block; margin-bottom: 12px; }
+  p { font-size: 15px; margin: 0 0 16px; }
+  ion-button { --color: #c9a96e; --border-color: #c9a96e; }
+}
+
+.modal-toolbar { --background: #161b22; --border-color: transparent; ion-title { color: #e6edf3; } ion-button { --color: #c9a96e; } }
+.modal-content { --background: #0d1117; }
+.form-wrapper { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.form-group { margin-bottom: 4px; }
+.input-item {
+  --background: #161b22; --border-radius: 12px; --border-color: #30363d;
+  --border-width: 1px; --border-style: solid; --color: #e6edf3;
+  --highlight-color-focused: #c9a96e; --padding-start: 16px; --inner-padding-end: 8px;
+  border-radius: 12px; margin-bottom: 4px;
+  ion-label { color: rgba(255,255,255,0.5) !important; font-size: 14px; }
+  ion-icon[slot="start"] { color: #c9a96e; margin-right: 8px; }
+  &.invalid { --border-color: #f85149; }
+}
+.error-msg { color: #f85149; font-size: 12px; padding: 2px 16px 0; }
+.btn-salvar { --background: linear-gradient(135deg, #c9a96e, #8b6914); --border-radius: 12px; --color: #0d1117; font-weight: 700; height: 52px; margin-top: 8px; }

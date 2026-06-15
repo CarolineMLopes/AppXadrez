@@ -1,0 +1,78 @@
+<ion-content class="login-content" role="main">
+  <div class="login-wrapper">
+
+    <div class="login-header" aria-label="Xadrez Pro - Login">
+      <span class="logo-icon" aria-hidden="true">♔</span>
+      <h1>Xadrez Pro</h1>
+      <p>Entre na sua conta</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="entrar()" class="login-form" novalidate>
+
+      <div class="form-group">
+        <ion-item class="input-item" [class.invalid]="emailCtrl.invalid && emailCtrl.touched">
+          <ion-label position="floating" aria-label="E-mail">E-mail</ion-label>
+          <ion-input
+            type="email"
+            formControlName="email"
+            inputmode="email"
+            autocomplete="email"
+            aria-required="true"
+            aria-describedby="email-error">
+          </ion-input>
+          <ion-icon name="mail-outline" slot="start" aria-hidden="true"></ion-icon>
+        </ion-item>
+        <div id="email-error" class="error-msg" role="alert" aria-live="polite"
+             *ngIf="emailCtrl.invalid && emailCtrl.touched">
+          <span *ngIf="emailCtrl.errors?.['required']">E-mail obrigatório</span>
+          <span *ngIf="emailCtrl.errors?.['email']">E-mail inválido</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <ion-item class="input-item" [class.invalid]="senhaCtrl.invalid && senhaCtrl.touched">
+          <ion-label position="floating" aria-label="Senha">Senha</ion-label>
+          <ion-input
+            [type]="senhaVisivel ? 'text' : 'password'"
+            formControlName="senha"
+            autocomplete="current-password"
+            aria-required="true"
+            aria-describedby="senha-error">
+          </ion-input>
+          <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-button fill="clear" slot="end"
+            (click)="senhaVisivel = !senhaVisivel"
+            [attr.aria-label]="senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="senhaVisivel ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </ion-item>
+        <div id="senha-error" class="error-msg" role="alert" aria-live="polite"
+             *ngIf="senhaCtrl.invalid && senhaCtrl.touched">
+          <span *ngIf="senhaCtrl.errors?.['required']">Senha obrigatória</span>
+          <span *ngIf="senhaCtrl.errors?.['minlength']">Mínimo 6 caracteres</span>
+        </div>
+      </div>
+
+      <ion-button
+        expand="block"
+        type="submit"
+        class="btn-entrar"
+        [disabled]="form.invalid"
+        aria-label="Entrar no aplicativo">
+        Entrar
+      </ion-button>
+
+    </form>
+
+    <div class="login-links">
+      <ion-button fill="clear" (click)="irRecuperar()" aria-label="Recuperar senha esquecida">
+        Esqueci minha senha
+      </ion-button>
+      <div class="divider"><span>ou</span></div>
+      <ion-button expand="block" fill="outline" (click)="irCadastro()" class="btn-cadastro" aria-label="Criar nova conta">
+        Criar conta gratuita
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

@@ -1,0 +1,23 @@
+<ion-content class="splash-content" role="main" aria-label="Tela de boas-vindas do aplicativo">
+  <div class="splash-container">
+    <div class="chess-board-deco" aria-hidden="true">
+      <div class="board-row" *ngFor="let r of [1,2,3,4]">
+        <div class="board-cell" *ngFor="let c of [1,2,3,4]"
+             [class.dark]="(r + c) % 2 === 0"></div>
+      </div>
+    </div>
+
+    <div class="splash-content-inner">
+      <div class="logo-container" aria-hidden="true">
+        <span class="king-icon">♔</span>
+      </div>
+
+      <h1 class="app-title">Xadrez Pro</h1>
+      <p class="app-subtitle">Treine. Evolua. Domine.</p>
+
+      <div class="loading-dots" aria-label="Carregando" role="status">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</ion-content>

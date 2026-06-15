@@ -1,0 +1,45 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" aria-label="Voltar" text="Voltar"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="recuperar-content" role="main">
+  <div class="recuperar-wrapper">
+
+    <div class="page-header">
+      <div class="icon-container" aria-hidden="true">
+        <ion-icon name="key-outline"></ion-icon>
+      </div>
+      <h1>Recuperar Senha</h1>
+      <p>Informe seu e-mail cadastrado e enviaremos as instruções de recuperação.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="recuperar()" novalidate>
+      <div class="form-group">
+        <ion-item class="input-item" [class.invalid]="emailCtrl.invalid && emailCtrl.touched">
+          <ion-label position="floating">E-mail cadastrado</ion-label>
+          <ion-input type="email" formControlName="email" inputmode="email" autocomplete="email"
+            aria-required="true" aria-describedby="email-error"></ion-input>
+          <ion-icon name="mail-outline" slot="start" aria-hidden="true"></ion-icon>
+        </ion-item>
+        <div id="email-error" class="error-msg" role="alert" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+          <span *ngIf="emailCtrl.errors?.['required']">E-mail obrigatório</span>
+          <span *ngIf="emailCtrl.errors?.['email']">E-mail inválido</span>
+        </div>
+      </div>
+
+      <ion-button expand="block" type="submit" class="btn-recuperar" aria-label="Recuperar minha senha">
+        <ion-icon name="send-outline" slot="start" aria-hidden="true"></ion-icon>
+        Enviar Instruções
+      </ion-button>
+    </form>
+
+    <ion-button expand="block" fill="clear" (click)="voltar()" class="btn-voltar" aria-label="Voltar para login">
+      Lembrei minha senha
+    </ion-button>
+
+  </div>
+</ion-content>

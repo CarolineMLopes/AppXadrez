@@ -1,0 +1,102 @@
+.home-content { --background: #0d1117; }
+
+.home-toolbar {
+  --background: #0d1117;
+  --border-color: transparent;
+}
+
+.home-title {
+  font-size: 20px; font-weight: 800; color: #c9a96e;
+  span { margin-right: 6px; }
+}
+
+/* Perfil */
+.profile-card {
+  display: flex; align-items: center; gap: 16px;
+  background: linear-gradient(135deg, #1a2332, #161b22);
+  margin: 16px; border-radius: 20px; padding: 20px;
+  border: 1px solid rgba(201,169,110,0.2);
+}
+
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, #c9a96e, #8b6914);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 800; color: #0d1117;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  h2 { font-size: 20px; font-weight: 700; color: #e6edf3; margin: 0 0 6px; }
+}
+
+.nivel-badge {
+  --background: rgba(201,169,110,0.2);
+  --color: #c9a96e;
+  font-size: 12px; border-radius: 6px; padding: 4px 10px;
+}
+
+/* Stats */
+.section-title {
+  font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.4);
+  text-transform: uppercase; letter-spacing: 1px;
+  margin: 0 16px 12px; padding: 0;
+}
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 8px; margin: 0 16px 24px;
+}
+
+.stat-card {
+  background: #161b22; border-radius: 14px; padding: 14px 8px;
+  text-align: center; border: 1px solid #30363d;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+
+  .stat-icon { font-size: 20px; }
+  .stat-num { font-size: 22px; font-weight: 800; color: #e6edf3; line-height: 1; }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+  &.vitoria { border-color: rgba(46,204,113,0.3); .stat-num { color: #2ECC71; } }
+  &.derrota { border-color: rgba(248,81,73,0.3); .stat-num { color: #f85149; } }
+  &.empate { border-color: rgba(201,169,110,0.3); .stat-num { color: #c9a96e; } }
+  &.winrate { border-color: rgba(74,144,217,0.3); .stat-num { color: #4A90D9; } }
+}
+
+/* Menu */
+.menu-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin: 0 16px 24px;
+}
+
+.menu-card {
+  background: #161b22; border-radius: 16px; padding: 20px 8px;
+  border: 1px solid #30363d; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  transition: transform 0.15s, border-color 0.15s;
+  border-top: 3px solid var(--card-color, #c9a96e);
+
+  &:active { transform: scale(0.97); }
+  &:hover { border-color: var(--card-color, #c9a96e); }
+
+  .menu-icon { font-size: 32px; line-height: 1; }
+  .menu-titulo { font-size: 14px; font-weight: 700; color: #e6edf3; }
+  .menu-sub { font-size: 11px; color: rgba(255,255,255,0.4); text-align: center; }
+}
+
+/* Dica */
+.tip-card {
+  background: rgba(201,169,110,0.08); border: 1px solid rgba(201,169,110,0.2);
+  border-radius: 16px; padding: 16px; margin: 0 16px 32px;
+}
+
+.tip-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  ion-icon { color: #c9a96e; font-size: 18px; }
+  span { font-size: 13px; font-weight: 700; color: #c9a96e; text-transform: uppercase; letter-spacing: 1px; }
+}
+
+.tip-card p {
+  color: rgba(255,255,255,0.7); font-size: 13px; line-height: 1.6;
+  margin: 0; font-style: italic;
+}

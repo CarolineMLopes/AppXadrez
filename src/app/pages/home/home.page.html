@@ -1,0 +1,80 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="home-toolbar">
+    <ion-title slot="start" class="home-title" aria-label="Xadrez Pro">
+      <span aria-hidden="true">♔</span> Xadrez Pro
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="confirmarLogout()" aria-label="Sair da conta">
+        <ion-icon name="log-out-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content" role="main">
+
+  <!-- Perfil -->
+  <div class="profile-card" role="region" aria-label="Informações do perfil">
+    <div class="avatar" aria-hidden="true">
+      <span>{{ usuario?.nome?.charAt(0)?.toUpperCase() }}</span>
+    </div>
+    <div class="profile-info">
+      <h2>{{ usuario?.nome }}</h2>
+      <ion-badge class="nivel-badge" aria-label="Nível: {{ nivel }}">{{ nivel }}</ion-badge>
+    </div>
+  </div>
+
+  <!-- Estatísticas -->
+  <div class="stats-section" role="region" aria-label="Estatísticas de partidas">
+    <h3 class="section-title">Estatísticas</h3>
+    <div class="stats-grid">
+      <div class="stat-card vitoria" role="article" aria-label="{{ stats.vitorias }} vitórias">
+        <span class="stat-icon" aria-hidden="true">🏆</span>
+        <span class="stat-num">{{ stats.vitorias }}</span>
+        <span class="stat-label">Vitórias</span>
+      </div>
+      <div class="stat-card derrota" role="article" aria-label="{{ stats.derrotas }} derrotas">
+        <span class="stat-icon" aria-hidden="true">❌</span>
+        <span class="stat-num">{{ stats.derrotas }}</span>
+        <span class="stat-label">Derrotas</span>
+      </div>
+      <div class="stat-card empate" role="article" aria-label="{{ stats.empates }} empates">
+        <span class="stat-icon" aria-hidden="true">🤝</span>
+        <span class="stat-num">{{ stats.empates }}</span>
+        <span class="stat-label">Empates</span>
+      </div>
+      <div class="stat-card winrate" role="article" aria-label="{{ winRate }} por cento de aproveitamento">
+        <span class="stat-icon" aria-hidden="true">📈</span>
+        <span class="stat-num">{{ winRate }}%</span>
+        <span class="stat-label">Aproveit.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Principal -->
+  <div class="menu-section" role="navigation" aria-label="Menu principal">
+    <h3 class="section-title">Menu</h3>
+    <div class="menu-grid">
+      <button
+        *ngFor="let m of menus"
+        class="menu-card"
+        (click)="navegar(m.rota)"
+        [attr.aria-label]="m.titulo + ': ' + m.subtitulo"
+        [style.--card-color]="m.cor">
+        <span class="menu-icon" aria-hidden="true">{{ m.icone }}</span>
+        <span class="menu-titulo">{{ m.titulo }}</span>
+        <span class="menu-sub">{{ m.subtitulo }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Dica do dia -->
+  <div class="tip-card" role="complementary" aria-label="Dica do dia">
+    <div class="tip-header">
+      <ion-icon name="bulb-outline" aria-hidden="true"></ion-icon>
+      <span>Dica do Dia</span>
+    </div>
+    <p>"Controle o centro do tabuleiro com seus peões e peças. As casas e4, d4, e5, d5 são as mais valiosas no início da partida."</p>
+  </div>
+
+</ion-content>

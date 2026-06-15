@@ -1,0 +1,138 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="page-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="" aria-label="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title aria-label="Perfil do usuário">Perfil</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="confirmarLogout()" aria-label="Sair da conta">
+        <ion-icon name="log-out-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="perfil-content" role="main">
+
+  <!-- Avatar e Nome -->
+  <div class="avatar-section" role="region" aria-label="Foto e nome do usuário">
+    <div class="avatar-grande" aria-hidden="true">
+      <span>{{ usuario?.nome?.charAt(0)?.toUpperCase() }}</span>
+    </div>
+    <h2>{{ usuario?.nome }}</h2>
+    <p>{{ usuario?.email }}</p>
+    <ion-badge class="nivel-badge">{{ usuario?.nivel || 'Iniciante' }}</ion-badge>
+  </div>
+
+  <!-- Estatísticas rápidas -->
+  <div class="perfil-stats" role="region" aria-label="Estatísticas do usuário">
+    <div class="ps-item" aria-label="{{ stats.total }} partidas">
+      <span class="ps-num">{{ stats.total }}</span><span class="ps-label">Partidas</span>
+    </div>
+    <div class="ps-divider" aria-hidden="true"></div>
+    <div class="ps-item vitoria" aria-label="{{ stats.vitorias }} vitórias">
+      <span class="ps-num">{{ stats.vitorias }}</span><span class="ps-label">Vitórias</span>
+    </div>
+    <div class="ps-divider" aria-hidden="true"></div>
+    <div class="ps-item" aria-label="{{ winRate }} por cento de aproveitamento">
+      <span class="ps-num">{{ winRate }}%</span><span class="ps-label">Aproveit.</span>
+    </div>
+  </div>
+
+  <!-- Abas -->
+  <div class="abas" role="tablist" aria-label="Seções do perfil">
+    <button class="aba" [class.ativa]="abaAtiva==='perfil'" (click)="abaAtiva='perfil'" role="tab" aria-selected="{{ abaAtiva==='perfil' }}" aria-controls="painel-perfil">Meus Dados</button>
+    <button class="aba" [class.ativa]="abaAtiva==='usuarios'" (click)="abaAtiva='usuarios'; carregarUsuarios()" role="tab" aria-selected="{{ abaAtiva==='usuarios' }}" aria-controls="painel-usuarios">Usuários</button>
+  </div>
+
+  <!-- Painel: Meus Dados -->
+  <div id="painel-perfil" role="tabpanel" aria-label="Meus dados" *ngIf="abaAtiva==='perfil'">
+
+    <div *ngIf="!editando" class="dados-view">
+      <div class="dado-row">
+        <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+        <div><span class="dado-label">Nome</span><span class="dado-valor">{{ usuario?.nome }}</span></div>
+      </div>
+      <div class="dado-row">
+        <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+        <div><span class="dado-label">E-mail</span><span class="dado-valor">{{ usuario?.email }}</span></div>
+      </div>
+      <div class="dado-row">
+        <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+        <div><span class="dado-label">Nível</span><span class="dado-valor">{{ usuario?.nivel || 'Iniciante' }}</span></div>
+      </div>
+      <ion-button expand="block" class="btn-editar" (click)="editando=true" aria-label="Editar dados do perfil">
+        <ion-icon name="pencil-outline" slot="start" aria-hidden="true"></ion-icon>
+        Editar Perfil
+      </ion-button>
+    </div>
+
+    <form *ngIf="editando" [formGroup]="form" (ngSubmit)="salvar()" novalidate class="form-editar">
+      <div class="form-group">
+        <ion-item class="input-item" [class.invalid]="form.get('nome')!.invalid && form.get('nome')!.touched">
+          <ion-label position="floating">Nome</ion-label>
+          <ion-input type="text" formControlName="nome" aria-required="true"></ion-input>
+          <ion-icon name="person-outline" slot="start" aria-hidden="true"></ion-icon>
+        </ion-item>
+        <div class="error-msg" role="alert" *ngIf="form.get('nome')!.invalid && form.get('nome')!.touched">Nome obrigatório</div>
+      </div>
+      <div class="form-group">
+        <ion-item class="input-item" [class.invalid]="form.get('email')!.invalid && form.get('email')!.touched">
+          <ion-label position="floating">E-mail</ion-label>
+          <ion-input type="email" formControlName="email" aria-required="true"></ion-input>
+          <ion-icon name="mail-outline" slot="start" aria-hidden="true"></ion-icon>
+        </ion-item>
+        <div class="error-msg" role="alert" *ngIf="form.get('email')!.invalid && form.get('email')!.touched">E-mail inválido</div>
+      </div>
+      <div class="form-group">
+        <ion-item class="input-item">
+          <ion-label position="floating">Nível</ion-label>
+          <ion-select formControlName="nivel" aria-label="Selecionar nível">
+            <ion-select-option value="Iniciante">Iniciante</ion-select-option>
+            <ion-select-option value="Intermediário">Intermediário</ion-select-option>
+            <ion-select-option value="Avançado">Avançado</ion-select-option>
+          </ion-select>
+          <ion-icon name="ribbon-outline" slot="start" aria-hidden="true"></ion-icon>
+        </ion-item>
+      </div>
+      <div class="form-group">
+        <ion-item class="input-item">
+          <ion-label position="floating">Nova Senha (opcional)</ion-label>
+          <ion-input [type]="senhaVisivel ? 'text' : 'password'" formControlName="senha" aria-label="Nova senha"></ion-input>
+          <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-button fill="clear" slot="end" (click)="senhaVisivel=!senhaVisivel" [attr.aria-label]="senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="senhaVisivel ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </ion-item>
+        <div class="error-msg" role="alert" *ngIf="form.get('senha')!.invalid && form.get('senha')!.touched">Mínimo 6 caracteres</div>
+      </div>
+      <div class="btn-row">
+        <ion-button fill="outline" (click)="cancelarEdicao()" aria-label="Cancelar edição">Cancelar</ion-button>
+        <ion-button type="submit" class="btn-salvar" aria-label="Salvar alterações do perfil">Salvar</ion-button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Painel: Usuários cadastrados -->
+  <div id="painel-usuarios" role="tabpanel" aria-label="Usuários cadastrados" *ngIf="abaAtiva==='usuarios'">
+    <div class="usuarios-lista" role="list" aria-label="Lista de usuários">
+      <div *ngFor="let u of todosUsuarios" class="usuario-item" role="listitem">
+        <div class="u-avatar" aria-hidden="true">{{ u.nome?.charAt(0)?.toUpperCase() }}</div>
+        <div class="u-info">
+          <div class="u-nome-row">
+            <span class="u-nome">{{ u.nome }}</span>
+            <ion-badge *ngIf="u.admin" class="u-admin-badge" aria-label="Conta administradora">Admin</ion-badge>
+          </div>
+          <span class="u-email">{{ u.email }}</span>
+          <ion-badge class="u-nivel">{{ u.nivel || 'Iniciante' }}</ion-badge>
+        </div>
+        <ion-button fill="clear" color="danger" size="small" (click)="excluirUsuario(u)"
+          [attr.aria-label]="'Excluir usuário ' + u.nome"
+          [disabled]="u.id === usuario?.id || u.admin">
+          <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

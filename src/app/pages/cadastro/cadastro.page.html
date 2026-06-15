@@ -1,0 +1,83 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="transparent">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" aria-label="Voltar para login" text="Voltar"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="cadastro-content" role="main">
+  <div class="cadastro-wrapper">
+
+    <div class="page-header">
+      <h1>Criar Conta</h1>
+      <p>Comece sua jornada no xadrez</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="cadastrar()" novalidate>
+
+      <div class="form-group">
+        <ion-item class="input-item" [class.invalid]="nomeCtrl.invalid && nomeCtrl.touched">
+          <ion-label position="floating">Nome completo</ion-label>
+          <ion-input type="text" formControlName="nome" autocomplete="name" aria-required="true" aria-describedby="nome-error"></ion-input>
+          <ion-icon name="person-outline" slot="start" aria-hidden="true"></ion-icon>
+        </ion-item>
+        <div id="nome-error" class="error-msg" role="alert" *ngIf="nomeCtrl.invalid && nomeCtrl.touched">
+          <span *ngIf="nomeCtrl.errors?.['required']">Nome obrigatório</span>
+          <span *ngIf="nomeCtrl.errors?.['minlength']">Mínimo 2 caracteres</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <ion-item class="input-item" [class.invalid]="emailCtrl.invalid && emailCtrl.touched">
+          <ion-label position="floating">E-mail</ion-label>
+          <ion-input type="email" formControlName="email" inputmode="email" autocomplete="email" aria-required="true" aria-describedby="email-error"></ion-input>
+          <ion-icon name="mail-outline" slot="start" aria-hidden="true"></ion-icon>
+        </ion-item>
+        <div id="email-error" class="error-msg" role="alert" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+          <span *ngIf="emailCtrl.errors?.['required']">E-mail obrigatório</span>
+          <span *ngIf="emailCtrl.errors?.['email']">E-mail inválido</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <ion-item class="input-item" [class.invalid]="senhaCtrl.invalid && senhaCtrl.touched">
+          <ion-label position="floating">Senha</ion-label>
+          <ion-input [type]="senhaVisivel ? 'text' : 'password'" formControlName="senha" autocomplete="new-password" aria-required="true" aria-describedby="senha-error"></ion-input>
+          <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-button fill="clear" slot="end" (click)="senhaVisivel = !senhaVisivel" [attr.aria-label]="senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="senhaVisivel ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </ion-item>
+        <div id="senha-error" class="error-msg" role="alert" *ngIf="senhaCtrl.invalid && senhaCtrl.touched">
+          <span *ngIf="senhaCtrl.errors?.['required']">Senha obrigatória</span>
+          <span *ngIf="senhaCtrl.errors?.['minlength']">Mínimo 6 caracteres</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <ion-item class="input-item" [class.invalid]="(confirmarCtrl.invalid && confirmarCtrl.touched) || (form.errors?.['senhasDiferentes'] && confirmarCtrl.touched)">
+          <ion-label position="floating">Confirmar senha</ion-label>
+          <ion-input [type]="confirmarVisivel ? 'text' : 'password'" formControlName="confirmarSenha" autocomplete="new-password" aria-required="true" aria-describedby="confirmar-error"></ion-input>
+          <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-button fill="clear" slot="end" (click)="confirmarVisivel = !confirmarVisivel" [attr.aria-label]="confirmarVisivel ? 'Ocultar confirmação' : 'Mostrar confirmação'">
+            <ion-icon [name]="confirmarVisivel ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </ion-item>
+        <div id="confirmar-error" class="error-msg" role="alert" *ngIf="confirmarCtrl.touched && form.errors?.['senhasDiferentes']">
+          As senhas não coincidem
+        </div>
+      </div>
+
+      <ion-button expand="block" type="submit" class="btn-cadastrar" aria-label="Criar conta">
+        Criar Conta
+      </ion-button>
+
+    </form>
+
+    <div class="login-link">
+      <p>Já tem conta? <ion-button fill="clear" (click)="voltar()" aria-label="Ir para login">Entrar</ion-button></p>
+    </div>
+
+  </div>
+</ion-content>
